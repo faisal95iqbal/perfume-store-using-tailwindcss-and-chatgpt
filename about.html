@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!--
+    Basic document metadata
+    --------------------------------------------------
+    charset + viewport are mandatory for modern, responsive layouts
+  -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--
+    SEO-friendly title
+    Change per page (Home | About | Products, etc.)
+  -->
+    <title>About - Luxury Perfume Store</title>
+
+    <!--
+    Tailwind CSS CDN (latest)
+    --------------------------------------------------
+    Using CDN keeps the project beginner-friendly and build-tool-free.
+    This injects Tailwind's utility classes at runtime.
+  -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!--
+    Optional Tailwind config via CDN
+    --------------------------------------------------
+    This allows light customization (colors, fonts) without a build step.
+    Can be removed if you want 100% default Tailwind.
+  -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#C9A24D',
+                        'soft-gold': '#E6C878',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!--
+    Minimal custom CSS
+    --------------------------------------------------
+    Keep this file SMALL.
+    Only for things Tailwind cannot do cleanly.
+  -->
+    <link rel="stylesheet" href="assets/custom.css">
+</head>
+
+<body class="bg-neutral-950 text-white antialiased">
+
+    <!--
+    HEADER
+    --------------------------------------------------
+    Contains logo + navigation.
+    bg-neutral-950 keeps it consistent with dark theme.
+  -->
+        <!-- ===================== NAVBAR ===================== -->
+        <header class="sticky top-0 z-50 bg-neutral-950/90 backdrop-blur border-b border-white/10">
+            <nav class="max-w-7xl mx-auto px-6">
+                <div class="flex h-16 items-center justify-between">
+
+                    <!-- Brand / Logo -->
+                    <a href="index.html" class="text-xl font-semibold tracking-wide text-white">
+                        NOIR<span class="text-gold">SCENT</span>
+                    </a>
+
+                    <!-- Desktop Navigation -->
+                    <ul class="hidden md:flex items-center gap-8 text-sm">
+                        <!--
+                      group + after pseudo-element used for underline animation
+                      hover glow achieved via text + subtle shadow
+                    -->
+                        <li>
+                            <a href="index.html"
+                                class="relative group transition-colors duration-300 hover:text-soft-gold">
+                                Home
+                                <span
+                                    class="absolute left-0 -bottom-1 h-px w-0 bg-soft-gold transition-all duration-300 group-hover:w-full"></span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="about.html"
+                                class="relative group transition-colors duration-300 hover:text-soft-gold">
+                                About
+                                <span
+                                    class="absolute left-0 -bottom-1 h-px w-0 bg-soft-gold transition-all duration-300 group-hover:w-full"></span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="products.html"
+                                class="relative group transition-colors duration-300 hover:text-soft-gold">
+                                Products
+                                <span
+                                    class="absolute left-0 -bottom-1 h-px w-0 bg-soft-gold transition-all duration-300 group-hover:w-full"></span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="pricing.html"
+                                class="relative group transition-colors duration-300 hover:text-soft-gold">
+                                Pricing
+                                <span
+                                    class="absolute left-0 -bottom-1 h-px w-0 bg-soft-gold transition-all duration-300 group-hover:w-full"></span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="faq.html"
+                                class="relative group transition-colors duration-300 hover:text-soft-gold">
+                                FAQ
+                                <span
+                                    class="absolute left-0 -bottom-1 h-px w-0 bg-soft-gold transition-all duration-300 group-hover:w-full"></span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="contact.html"
+                                class="relative group transition-colors duration-300 hover:text-soft-gold">
+                                Contact
+                                <span
+                                    class="absolute left-0 -bottom-1 h-px w-0 bg-soft-gold transition-all duration-300 group-hover:w-full"></span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- Mobile Menu Button (Accessible) -->
+                    <button id="menu-btn" aria-label="Open menu" aria-expanded="false"
+                        class="md:hidden inline-flex items-center justify-center rounded-md p-2 text-gray-300
+                           hover:text-white hover:bg-white/10 transition duration-200 focus:outline-none focus:ring-2 focus:ring-soft-gold">
+                        <!-- Hamburger Icon -->
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                            <line x1="3" y1="12" x2="21" y2="12" />
+                            <line x1="3" y1="18" x2="21" y2="18" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu -->
+                <!--
+                  max-h + opacity used for smooth open/close animation
+                  overflow-hidden prevents content jump
+                -->
+                <div id="mobile-menu"
+                    class="md:hidden max-h-0 overflow-hidden opacity-0 transition-all duration-300 ease-out">
+                    <ul class="flex flex-col gap-4 py-6 text-sm">
+                        <li><a href="index.html" class="block text-gray-300 hover:text-soft-gold transition">Home</a>
+                        </li>
+                        <li><a href="about.html" class="block text-gray-300 hover:text-soft-gold transition">About</a>
+                        </li>
+                        <li><a href="products.html"
+                                class="block text-gray-300 hover:text-soft-gold transition">Products</a>
+                        </li>
+                        <li><a href="pricing.html"
+                                class="block text-gray-300 hover:text-soft-gold transition">Pricing</a></li>
+                        <li><a href="faq.html" class="block text-gray-300 hover:text-soft-gold transition">FAQ</a></li>
+                        <li><a href="contact.html"
+                                class="block text-gray-300 hover:text-soft-gold transition">Contact</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+
+    <!--
+    MAIN CONTENT
+    --------------------------------------------------
+    max-w-7xl   → readable width on large screens
+    mx-auto    → centers content
+    px-6       → comfortable padding on mobile
+    py-16      → vertical breathing room
+  -->
+  <main class=" max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 py-12 sm:py-16 lg:py-20 text-white opacity-0 animate-fadeIn animation">
+    <div class="max-w-7xl mx-auto px-6 py-20">
+    
+        <!-- Page Title & Intro -->
+        <header class="text-center mb-16 opacity-0 animate-fadeIn">
+            <h1 class="text-3xl sm:text-4xl font-semibold tracking-wide">
+                About NOIRSCENT
+            </h1>
+            <p class="mt-4 text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                Crafting premium fragrances with elegance, character, and timeless appeal.
+                Discover our story, values, and the passion behind every scent.
+            </p>
+        </header>
+    
+        <!-- Brand Story Section -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-20 opacity-0 animate-fadeIn">
+            <!-- Text Column -->
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-semibold tracking-wide mb-4">
+                    Our Story
+                </h2>
+                <p class="text-gray-400 leading-relaxed mb-4">
+                    NOIRSCENT was born from a passion for exceptional fragrance. We believe
+                    that a scent should evoke emotion, create memories, and reflect your
+                    unique presence. Each perfume is carefully crafted using premium
+                    ingredients, designed for confidence, elegance, and everyday luxury.
+                </p>
+                <p class="text-gray-400 leading-relaxed">
+                    From sourcing the finest raw materials to creating timeless blends, our
+                    commitment is to deliver perfumes that are as sophisticated as they
+                    are unforgettable.
+                </p>
+            </div>
+    
+            <!-- Image Placeholder -->
+            <div class="aspect-[4/3] bg-neutral-800 flex items-center justify-center text-gray-500 text-sm rounded-2xl">
+                <img src="assets/images/hero_img_2.jpg" alt="Noir Essence Perfume Bottle" class="object-cover h-full w-full opacity-50" />
+            </div>
+        </section>
+    
+        <!-- Mission / Values Section -->
+        <section class="opacity-0 animate-fadeIn">
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-wide mb-8 text-center">
+                Our Mission & Values
+            </h2>
+    
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Value Block -->
+                <article
+                    class="bg-neutral-900 p-8 rounded-2xl border border-white/10 transition duration-300 ease-out hover:scale-[1.03] hover:shadow-2xl hover:shadow-yellow-600/20">
+                    <h3 class="text-lg font-semibold text-white mb-2">
+                        Craftsmanship
+                    </h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Every fragrance is meticulously blended to perfection, combining
+                        tradition with modern elegance.
+                    </p>
+                </article>
+    
+                <article
+                    class="bg-neutral-900 p-8 rounded-2xl border border-white/10 transition duration-300 ease-out hover:scale-[1.03] hover:shadow-2xl hover:shadow-yellow-600/20">
+                    <h3 class="text-lg font-semibold text-white mb-2">
+                        Premium Ingredients
+                    </h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        We source only the finest natural and rare materials to create
+                        luxurious, long-lasting scents.
+                    </p>
+                </article>
+    
+                <article
+                    class="bg-neutral-900 p-8 rounded-2xl border border-white/10 transition duration-300 ease-out hover:scale-[1.03] hover:shadow-2xl hover:shadow-yellow-600/20">
+                    <h3 class="text-lg font-semibold text-white mb-2">
+                        Elegance & Simplicity
+                    </h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Our designs and fragrances reflect a refined aesthetic — luxurious
+                        yet approachable for everyday elegance.
+                    </p>
+                </article>
+            </div>
+            </section>
+</main>
+
+    <!--
+    FOOTER
+    --------------------------------------------------
+    Slightly muted text to avoid visual competition with main content
+  -->
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="bg-neutral-900 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-16">
+
+            <!-- Top Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+
+                <!-- Brand Section -->
+                <div>
+                    <h2 class="text-xl font-semibold tracking-wide text-white">
+                        NOIR<span class="text-gold">SCENT</span>
+                    </h2>
+                    <p class="mt-4 text-sm text-gray-400 max-w-sm leading-relaxed">
+                        Premium fragrances crafted to leave a lasting impression.
+                        Designed for confidence, elegance, and everyday luxury.
+                    </p>
+                </div>
+
+                <!-- Navigation Links -->
+                <div>
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-300">
+                        Explore
+                    </h3>
+                    <ul class="mt-6 space-y-3 text-sm">
+                        <li>
+                            <a href="index.html"
+                                class="inline-block text-gray-400 transition duration-300 hover:text-soft-gold">
+                                Home
+                            </a>
+                        </li>
+                        <li>
+                            <a href="products.html"
+                                class="inline-block text-gray-400 transition duration-300 hover:text-soft-gold">
+                                Products
+                            </a>
+                        </li>
+                        <li>
+                            <a href="faq.html"
+                                class="inline-block text-gray-400 transition duration-300 hover:text-soft-gold">
+                                FAQ
+                            </a>
+                        </li>
+                        <li>
+                            <a href="contact.html"
+                                class="inline-block text-gray-400 transition duration-300 hover:text-soft-gold">
+                                Contact
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Social Media -->
+                <div>
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-300">
+                        Follow Us
+                    </h3>
+                    <div class="mt-6 flex items-center gap-4">
+
+                        <!-- Social Icon Placeholder -->
+                        <a href="#" class="flex h-10 w-10 items-center justify-center rounded-full
+                      border border-white/10 text-gray-400
+                      transition duration-300 hover:border-soft-gold hover:text-soft-gold">
+                            <!-- Icon placeholder -->
+                            <span class="text-xs">IG</span>
+                        </a>
+
+                        <a href="#" class="flex h-10 w-10 items-center justify-center rounded-full
+                      border border-white/10 text-gray-400
+                      transition duration-300 hover:border-soft-gold hover:text-soft-gold">
+                            <span class="text-xs">FB</span>
+                        </a>
+
+                        <a href="#" class="flex h-10 w-10 items-center justify-center rounded-full
+                      border border-white/10 text-gray-400
+                      transition duration-300 hover:border-soft-gold hover:text-soft-gold">
+                            <span class="text-xs">TW</span>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="mt-16 border-t border-white/10 pt-8 text-center">
+                <p class="text-xs text-gray-500">
+                    © 2026 NOIRSCENT. All rights reserved.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!--
+    Minimal JavaScript
+    --------------------------------------------------
+    Used only for small interactions (menu toggle, FAQ accordion, etc.)
+  -->
+    <script src="assets/js/main.js"></script>
+    <!-- ===================== MINIMAL JS ===================== -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.contains('max-h-96');
+
+            menuBtn.setAttribute('aria-expanded', !isOpen);
+
+            mobileMenu.classList.toggle('max-h-96');
+            mobileMenu.classList.toggle('opacity-100');
+            mobileMenu.classList.toggle('opacity-0');
+        });
+    </script>
+
+</body>
+
+</html>
